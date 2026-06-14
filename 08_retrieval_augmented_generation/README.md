@@ -97,6 +97,13 @@ In [`Retrieval_Augmented_Generation.ipynb`](./Retrieval_Augmented_Generation.ipy
 
 ---
 
+## 🏋️ Hands-On Challenges
+
+Try editing the accompanying Jupyter notebook or write code in [`rag_assistant.py`](./rag_assistant.py) to solve this challenge:
+1. **Hybrid Keyword Booster:** Update [`rag_assistant.py`](./rag_assistant.py) to run a hybrid search. Combine the Cosine Similarity vector score with a simple keyword term-frequency score (e.g. counting how many words in the query match words in the text chunk). Check if this improves retrieval for specific numbers and product codes (like `lock combination code 1082`).
+
+---
+
 ## ◀ Navigation
 
 **◀ Previous Lesson: [07: Embeddings & Semantic Space](../07_embeddings_semantic_space/README.md) | Main Page: [Curriculum Portal](../README.md) | Next Lesson: [09: ReAct & Tool Usage ▶](../09_react_tool_usage/README.md)**
