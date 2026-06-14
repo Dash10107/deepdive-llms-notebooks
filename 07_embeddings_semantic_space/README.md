@@ -1,0 +1,104 @@
+# 🔗 Lesson 7: Embeddings & Semantic Space
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dash10107/deepdive-llms-notebooks/blob/main/07_embeddings_semantic_space/Embeddings_And_Semantic_Space.ipynb)
+
+How does a computer understand that `"dog"` and `"puppy"` are closely related, while `"dog"` and `"automobile"` are completely different? It projects the meaning of words into a high-dimensional mathematical space using **Embeddings**. In this lesson, we explore semantic spaces, generate sentence embeddings, and implement cosine similarity from scratch.
+
+---
+
+## 💡 The Analogy: The City Climate Map
+
+Imagine a map of the world. Each city is represented by its coordinates: Latitude and Longitude.
+- If two cities are close on the map (like Seattle and Vancouver), they are geographically near each other and probably share a similar climate.
+- If you represent cities not just by 2 coordinates, but by **384 coordinates** (representing average temperature, humidity, language spoken, elevation, etc.), you get a highly detailed map of characteristics.
+- In this high-dimensional map, Seattle and Vancouver will be extremely close. Seattle and Miami will be far apart, even though they are both in the US, because their climates are completely different.
+
+An **Embedding Model** does exactly this: it takes a sentence and maps it to coordinates (e.g., 384 coordinates). Similar sentences end up close together in this mathematical space.
+
+---
+
+## 📖 Deep-Dive Theory
+
+### 1. Vector Embeddings
+An embedding model converts text into a dense array of floating-point numbers (a vector). For instance, the SentenceTransformers model `all-MiniLM-L6-v2` converts any text into a vector of size $384$. Each position in this vector represents a semantic concept dimension learned during training.
+
+### 2. Cosine Similarity Calculation
+To measure how close two vectors $\mathbf{A}$ and $\mathbf{B}$ are, we do not calculate the distance in a straight line (Euclidean distance), because long sentences have larger vector lengths. Instead, we calculate the **angle** between the two vectors. This is **Cosine Similarity**:
+
+$$\text{Cosine Similarity} = \cos(\theta) = \frac{\mathbf{A} \cdot \mathbf{B}}{\|\mathbf{A}\| \|\mathbf{B}\|} = \frac{\sum_{i=1}^n A_i B_i}{\sqrt{\sum_{i=1}^n A_i^2} \sqrt{\sum_{i=1}^n B_i^2}}$$
+
+- **1.0:** The vectors are pointing in the exact same direction (semantically identical).
+- **0.0:** The vectors are orthogonal (completely unrelated concepts).
+- **-1.0:** The vectors point in opposite directions.
+
+---
+
+## 🗺️ Semantic Space Proximity
+
+This diagram shows how PCA (Principal Component Analysis) groups sentences in 2D space:
+
+```mermaid
+graph TD
+    subgraph Animal Cluster (Top-Left)
+        A["🐶 'The puppy runs in the yard'"] --- B["🐱 'A kitten plays with yarn'"]
+    end
+    
+    subgraph Tech Cluster (Bottom-Left)
+        C["💻 'Deploy code to cloud servers'"] --- D["🐍 'Python scripting for data pipelines'"]
+    end
+
+    subgraph Transport Cluster (Right)
+        E["🚗 'The sedan has a flat tire'"] --- F["🚲 'Riding a bike down the hill'"]
+    end
+
+    A -.-|Similarity: 0.12| C
+    C -.-|Similarity: 0.08| E
+    A -.-|Similarity: 0.15| E
+
+    style A fill:#1a1a2e,stroke:#2a9d8f,stroke-width:1px,color:#fff
+    style B fill:#1a1a2e,stroke:#2a9d8f,stroke-width:1px,color:#fff
+    style C fill:#162447,stroke:#0f4c75,stroke-width:1px,color:#fff
+    style D fill:#162447,stroke:#0f4c75,stroke-width:1px,color:#fff
+    style E fill:#1b1a17,stroke:#f0a500,stroke-width:1px,color:#fff
+    style F fill:#1b1a17,stroke:#f0a500,stroke-width:1px,color:#fff
+```
+
+---
+
+## 💻 Step-by-Step Notebook Walkthrough
+
+In [`Embeddings_And_Semantic_Space.ipynb`](./Embeddings_And_Semantic_Space.ipynb), we walk through the following exercises:
+
+1. **Model Loading:** Importing `sentence-transformers` and downloading the `all-MiniLM-L6-v2` model locally.
+2. **Experiment 1: String to Vector Conversion:** Encoding sentences to view the raw array shape ($384$ floats).
+3. **Experiment 2: Cosine Similarity Calculator:** Coding the cosine similarity formula in pure Python using `numpy` dot products and norm divisions. We verify similarity rankings for various inputs.
+4. **Experiment 3: Embedding Visualization:** Encoding a list of 15 sentences across three categories (animals, computers, cars). We use `scikit-learn`'s PCA algorithm to compress 384 dimensions into 2 dimensions and plot them on a scatter chart, seeing the categories separate into clear clusters.
+
+---
+
+## ⚠️ Gotchas & Developer Tips
+
+> [!WARNING]
+> **Sentence Length Degradation:** Simple embedding models (like MiniLM) are trained for short texts (sentences or paragraphs). If you feed an entire 20-page document into a single embedding, the vector will become "diluted," and similarity search will fail. Use chunking (Lesson 8) to embed smaller, focused segments.
+>
+> **Task-Specific Models:** Not all embedding models are built equal. Some are optimized for search (bi-encoders), some for clustering, and some for code. Check the MTEB (Massive Text Embedding Benchmark) leaderboard on Hugging Face to pick the best model for your specific task.
+>
+> **The Dot Product Shortcut:** If your embedding vectors are **normalized** (their length/magnitude is exactly 1), you do not need to run the full cosine similarity formula (which involves expensive square root divisions). The Cosine Similarity simply equals the **Dot Product** ($\mathbf{A} \cdot \mathbf{B}$), which runs much faster.
+
+---
+
+## 📝 Jargon Buster
+
+| Term | Simple Definition |
+| :--- | :--- |
+| **Vector** | A list of numbers representing coordinates in space. |
+| **Embedding Model** | A neural network that translates text meaning into vector coordinates. |
+| **Cosine Similarity** | A metric that measures the angle between two vectors (range: -1 to 1). |
+| **Dot Product** | An algebraic operation that multiplies matching coordinates and sums the result. |
+| **PCA** | Principal Component Analysis, an algorithm that reduces vector dimensions for graphing. |
+
+---
+
+## ◀ Navigation
+
+**◀ Previous Lesson: [06: Memory Systems](../06_memory_systems/README.md) | Main Page: [Curriculum Portal](../README.md) | Next Lesson: [08: Retrieval Augmented Generation (RAG) ▶](../08_retrieval_augmented_generation/README.md)**
