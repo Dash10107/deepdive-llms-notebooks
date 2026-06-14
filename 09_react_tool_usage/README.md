@@ -105,6 +105,13 @@ In [`reAct_&_Tools_Usage_in_LLMs.ipynb`](./reAct_%26_Tools_Usage_in_LLMs.ipynb),
 
 ---
 
+## 🏋️ Hands-On Challenges
+
+Try editing the accompanying Jupyter notebook or write code in [`react_math_agent.py`](./react_math_agent.py) to solve this challenge:
+1. **Adding a Custom Search Tool:** Modify the ReAct prompt rules and schemas in [`react_math_agent.py`](./react_math_agent.py) to add a mock search tool: `search_web(query)`. Write a python mapping function that returns fake results (e.g. searching `"weather in London"` returns `"12 degrees and raining"`). Run a multi-step query requiring both calculation and search (e.g. *"What is the weather in London multiplied by 3?"*) and watch the agent chain them.
+
+---
+
 ## ◀ Navigation
 
 **◀ Previous Lesson: [08: Retrieval Augmented Generation (RAG)](../08_retrieval_augmented_generation/README.md) | Main Page: [Curriculum Portal](../README.md) | Next Lesson: [10: Evaluation & Benchmarking ▶](../10_evaluation_benchmarking/README.md)**
