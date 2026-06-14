@@ -96,6 +96,13 @@ In [`Tokenization_In_LLMs.ipynb`](./Tokenization_In_LLMs.ipynb), we walk through
 
 ---
 
+## 🏋️ Hands-On Challenges
+
+Try editing the accompanying Jupyter notebook or write code in [`token_calculator.py`](./token_calculator.py) to solve this challenge:
+1. **Compression Ratio Calculator:** Write a function `calculate_compression(text)` that tokenizes the input text and calculates the character-to-token compression ratio. Compare the compression ratios of an English paragraph vs. a translation of the same paragraph in Hindi.
+
+---
+
 ## ◀ Navigation
 
 **Main Page: [Curriculum Portal](../README.md)** | **Next Lesson: [02: Generation & Sampling Behavior ▶](../02_generation_sampling/README.md)**
