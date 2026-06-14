@@ -100,6 +100,13 @@ In [`Reasoning_Techniques_In_LLMs.ipynb`](./Reasoning_Techniques_In_LLMs.ipynb),
 
 ---
 
+## 🏋️ Hands-On Challenges
+
+Try editing the accompanying Jupyter notebook or write code in [`reasoning_solver.py`](./reasoning_solver.py) to solve this challenge:
+1. **ToT DFS Solver:** Implement a Depth-First Search controller loop in python that recursively queries the model to solve a simple "Game of 24" math cards puzzle, backtracking when the evaluated state score is classified as `Discard`.
+
+---
+
 ## ◀ Navigation
 
 **◀ Previous Lesson: [03: Prompting Patterns](../03_prompting_patterns/README.md) | Main Page: [Curriculum Portal](../README.md) | Next Lesson: [05: Hallucinations in LLMs ▶](../05_hallucinations/README.md)**
