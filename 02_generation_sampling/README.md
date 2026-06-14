@@ -113,6 +113,13 @@ In [`Generation_&_Sampling_Behaviour.ipynb`](./Generation_%26_Sampling_Behaviour
 
 ---
 
+## 🏋️ Hands-On Challenges
+
+Try editing the accompanying Jupyter notebook or write code in [`sampling_explorer.py`](./sampling_explorer.py) to solve this challenge:
+1. **Determinism Verification Loop:** Run the same story-writing prompt 10 times at `temperature=0.0`. Count how many times the generated tokens match exactly. Repeat this test at `temperature=1.0`. Plot the number of identical words across both runs to show the decay in determinism.
+
+---
+
 ## ◀ Navigation
 
 **◀ Previous Lesson: [01: Tokenization in LLMs](../01_tokenization/README.md) | Main Page: [Curriculum Portal](../README.md) | Next Lesson: [03: Prompting Patterns ▶](../03_prompting_patterns/README.md)**
