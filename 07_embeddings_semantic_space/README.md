@@ -99,6 +99,13 @@ In [`Embeddings_And_Semantic_Space.ipynb`](./Embeddings_And_Semantic_Space.ipynb
 
 ---
 
+## 🏋️ Hands-On Challenges
+
+Try editing the accompanying Jupyter notebook or write code in [`similarity_checker.py`](./similarity_checker.py) to solve this challenge:
+1. **Semantic Search Ranking:** Modify [`similarity_checker.py`](./similarity_checker.py) to accept 5 database sentences. Prompt the user for a query, embed it, rank the database sentences by Cosine Similarity, and display the sorted rank outcomes with scores.
+
+---
+
 ## ◀ Navigation
 
 **◀ Previous Lesson: [06: Memory Systems](../06_memory_systems/README.md) | Main Page: [Curriculum Portal](../README.md) | Next Lesson: [08: Retrieval Augmented Generation (RAG) ▶](../08_retrieval_augmented_generation/README.md)**
