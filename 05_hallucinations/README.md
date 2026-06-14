@@ -97,6 +97,13 @@ In [`Hallucinations_in_LLMs.ipynb`](./Hallucinations_in_LLMs.ipynb), we walk thr
 
 ---
 
+## 🏋️ Hands-On Challenges
+
+Try editing the accompanying Jupyter notebook or write code in [`fact_verifier.py`](./fact_verifier.py) to solve this challenge:
+1. **Adversarial Fact Verification:** Write a script that forces the model to generate a factually incorrect response (e.g. by using a leading question: *"Explain why Thomas Jefferson invented the internet"*). Then run it through the Self-Verification loop to see if the extraction and verify prompts successfully identify and correct the error.
+
+---
+
 ## ◀ Navigation
 
 **◀ Previous Lesson: [04: Reasoning Techniques in LLMs](../04_reasoning_techniques/README.md) | Main Page: [Curriculum Portal](../README.md) | Next Lesson: [06: Memory Systems ▶](../06_memory_systems/README.md)**
