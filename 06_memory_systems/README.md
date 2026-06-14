@@ -98,6 +98,13 @@ In [`Memory_Systems.ipynb`](./Memory_Systems.ipynb), we build and evaluate three
 
 ---
 
+## 🏋️ Hands-On Challenges
+
+Try editing the accompanying Jupyter notebook or write code in [`chat_memory_agent.py`](./chat_memory_agent.py) to solve this challenge:
+1. **FIFO Memory Eviction:** In [`chat_memory_agent.py`](./chat_memory_agent.py) or the notebook, write a python list manipulator that restricts message history to a maximum of 4 turns. When a 5th message is sent, evict the oldest turns (FIFO) and count the active token savings.
+
+---
+
 ## ◀ Navigation
 
 **◀ Previous Lesson: [05: Hallucinations in LLMs](../05_hallucinations/README.md) | Main Page: [Curriculum Portal](../README.md) | Next Lesson: [07: Embeddings & Semantic Space ▶](../07_embeddings_semantic_space/README.md)**
