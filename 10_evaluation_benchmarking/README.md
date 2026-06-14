@@ -103,6 +103,13 @@ In [`Evaluation_&_Benchmarking_for_LLMs.ipynb`](./Evaluation_&_Benchmarking_for_
 
 ---
 
+## 🏋️ Hands-On Challenges
+
+Try editing the accompanying Jupyter notebook or write code in [`scorecard_evaluator.py`](./scorecard_evaluator.py) to solve this challenge:
+1. **Adding BLEU-2 / Bigram Precision:** Update the calculations in [`scorecard_evaluator.py`](./scorecard_evaluator.py) or the notebook to compute bigram precision (BLEU-2). Compare the scorecard trends of BLEU-1 vs. BLEU-2 on the dataset and explain why BLEU-2 drops significantly when word order changes.
+
+---
+
 ## ◀ Navigation
 
 **◀ Previous Lesson: [09: ReAct & Tool Usage](../09_react_tool_usage/README.md) | Main Page: [Curriculum Portal](../README.md)**

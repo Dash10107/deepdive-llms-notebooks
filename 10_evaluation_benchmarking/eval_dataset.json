@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "prompt": "What is the capital of France?",
+    "reference": "The capital of France is Paris.",
+    "candidate": "Paris is the capital of France."
+  },
+  {
+    "id": 2,
+    "prompt": "Summarize the benefits of sleep.",
+    "reference": "Sleep improves cognitive function, helps physical recovery, supports emotional health, and strengthens the immune system.",
+    "candidate": "Sleep is crucial for mental focus, body healing, mood regulation, and fighting off diseases."
+  },
+  {
+    "id": 3,
+    "prompt": "Translate 'Hello, my friend' to Spanish.",
+    "reference": "Hola, mi amigo.",
+    "candidate": "Hola, mi amigo."
+  }
+]
