@@ -31,6 +31,28 @@ $$\text{Cosine Similarity} = \cos(\theta) = \frac{\mathbf{A} \cdot \mathbf{B}}{\
 - **0.0:** The vectors are orthogonal (completely unrelated concepts).
 - **-1.0:** The vectors point in opposite directions.
 
+#### 🧮 Cosine Similarity Vector Arithmetic Example
+Let's calculate the Cosine Similarity between two small 3-dimensional vectors representing sentences:
+- Vector $\mathbf{A} = [0.8, 0.1, -0.3]$
+- Vector $\mathbf{B} = [0.6, -0.2, 0.4]$
+
+1. **Calculate the Dot Product ($\mathbf{A} \cdot \mathbf{B}$):**
+   Multiply corresponding components and sum them:
+   $$\mathbf{A} \cdot \mathbf{B} = (0.8 \times 0.6) + (0.1 \times -0.2) + (-0.3 \times 0.4)$$
+   $$\mathbf{A} \cdot \mathbf{B} = 0.48 - 0.02 - 0.12 = 0.34$$
+
+2. **Calculate the Magnitude/Norm of Vector $\mathbf{A}$ ($\|\mathbf{A}\|$):**
+   Square each element, sum them, and take the square root:
+   $$\|\mathbf{A}\| = \sqrt{0.8^2 + 0.1^2 + (-0.3)^2} = \sqrt{0.64 + 0.01 + 0.09} = \sqrt{0.74} \approx 0.8602$$
+
+3. **Calculate the Magnitude/Norm of Vector $\mathbf{B}$ ($\|\mathbf{B}\|$):**
+   $$\|\mathbf{B}\| = \sqrt{0.6^2 + (-0.2)^2 + 0.4^2} = \sqrt{0.36 + 0.04 + 0.16} = \sqrt{0.56} \approx 0.7483$$
+
+4. **Compute the Cosine Similarity:**
+   Divide the dot product by the product of the magnitudes:
+   $$\text{Cosine Similarity} = \frac{\mathbf{A} \cdot \mathbf{B}}{\|\mathbf{A}\| \|\mathbf{B}\|} \approx \frac{0.34}{0.8602 \times 0.7483} \approx \frac{0.34}{0.6437} \approx \mathbf{0.5282}$$
+   *Result:* A score of $0.5282$ indicates a moderate conceptual correlation in semantic space.
+
 ---
 
 ## 🗺️ Semantic Space Proximity
@@ -39,15 +61,15 @@ This diagram shows how PCA (Principal Component Analysis) groups sentences in 2D
 
 ```mermaid
 graph TD
-    subgraph Animal Cluster (Top-Left)
+    subgraph "Animal Cluster (Top-Left)"
         A["🐶 'The puppy runs in the yard'"] --- B["🐱 'A kitten plays with yarn'"]
     end
     
-    subgraph Tech Cluster (Bottom-Left)
+    subgraph "Tech Cluster (Bottom-Left)"
         C["💻 'Deploy code to cloud servers'"] --- D["🐍 'Python scripting for data pipelines'"]
     end
 
-    subgraph Transport Cluster (Right)
+    subgraph "Transport Cluster (Right)"
         E["🚗 'The sedan has a flat tire'"] --- F["🚲 'Riding a bike down the hill'"]
     end
 
@@ -73,6 +95,16 @@ In [`Embeddings_And_Semantic_Space.ipynb`](./Embeddings_And_Semantic_Space.ipynb
 2. **Experiment 1: String to Vector Conversion:** Encoding sentences to view the raw array shape ($384$ floats).
 3. **Experiment 2: Cosine Similarity Calculator:** Coding the cosine similarity formula in pure Python using `numpy` dot products and norm divisions. We verify similarity rankings for various inputs.
 4. **Experiment 3: Embedding Visualization:** Encoding a list of 15 sentences across three categories (animals, computers, cars). We use `scikit-learn`'s PCA algorithm to compress 384 dimensions into 2 dimensions and plot them on a scatter chart, seeing the categories separate into clear clusters.
+
+---
+
+## 🕹️ Interactive CLI Execution
+
+To run the semantic similarity checker directly in your terminal:
+```bash
+python 07_embeddings_semantic_space/similarity_checker.py
+```
+This utility loads the local `all-MiniLM-L6-v2` model, prompts you for two sentences, and outputs their vector coordinates and similarity metrics.
 
 ---
 
