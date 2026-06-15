@@ -29,6 +29,19 @@ RAG splits processing into two distinct cycles:
 2. **Retrieval:** We run Cosine Similarity against our vector index to find the top $K$ closest text chunks.
 3. **Synthesis:** We bundle the retrieved text chunks (the "context") together with the user's original query into a template prompt and send it to the LLM. The LLM summarizes and explains the answer based *only* on the provided context.
 
+#### ⚖️ Chunk Size vs. Search Precision Trade-Offs
+Choosing the appropriate text chunk size ($C$) and chunk overlap ($O$) represents a major engineering choice:
+
+| Chanking Dimension | Small Chunk Size (e.g., $100$ characters) | Large Chunk Size (e.g., $1000$ characters) |
+| :--- | :--- | :--- |
+| **Semantic Focusedness** | **High:** Chunks capture a single, specific concept. Very high search relevance metrics. | **Low:** Chunks cover multiple topics. Embedding vector represents a diluted average meaning. |
+| **Context Richness** | **Low:** LLM receives disjointed sentences. May lack critical definitions or caveats. | **High:** LLM receives the full surrounding context, leading to comprehensive, factual syntheses. |
+| **Token Budget & Cost** | **Efficient:** Fits easily into context windows. Low API consumption and latency. | **Heavy:** Consumes token limits rapidly. High API costs and generation latency. |
+
+We model this mathematically using a **sliding window chunker**:
+$$C_{i} = \text{Text}[i \times (C - O) : i \times (C - O) + C]$$
+Where $C - O$ determines the step stride. A common industry starting baseline is a chunk size $C = 500$ characters with an overlap $O = 100$ characters to prevent splitting sentence boundaries.
+
 ---
 
 ## 🗺️ Ingestion & Querying Architecture
@@ -36,22 +49,22 @@ RAG splits processing into two distinct cycles:
 ```mermaid
 graph TD
     %% Ingestion Cycle
-    subgraph Cycle 1: Ingestion
-        A[PDF / Source Doc] --> B[Text Chunking: 500 char blocks]
-        B --> C[Sentence-Transformer Embedding]
-        C --> D[(Vector Store Index: Dict of text/vector pairs)]
+    subgraph "Cycle 1: Ingestion"
+        A["PDF / Source Doc"] --> B["Text Chunking: 500 char blocks"]
+        B --> C["Sentence-Transformer Embedding"]
+        C --> D[("Vector Store Index: Dict of text/vector pairs")]
     end
 
     %% Querying Cycle
-    subgraph Cycle 2: Querying
-        E[User Query: 'How do I run X?'] --> F[Embed Query]
-        F --> G[Cosine Similarity Query]
+    subgraph "Cycle 2: Querying"
+        E["User Query: 'How do I run X?'"] --> F["Embed Query"]
+        F --> G["Cosine Similarity Query"]
         D --> G
-        G --> H[Retrieve Top-K Text Chunks]
-        H --> I[Template Prompt: 'Answer query using context...']
+        G --> H["Retrieve Top-K Text Chunks"]
+        H --> I["Template Prompt: 'Answer query using context...'"]
         E --> I
-        I --> J[Send to Gemini API]
-        J --> K[Grounded Output Answer]
+        I --> J["Send to Gemini API"]
+        J --> K["Grounded Output Answer"]
     end
 
     %% Styling
@@ -71,6 +84,16 @@ In [`Retrieval_Augmented_Generation.ipynb`](./Retrieval_Augmented_Generation.ipy
 3. **Experiment 2: Coding Ingestion:** Creating a document parser in Python. We chunk a sample employee handbook document, embed the chunks, and save them in a local lookup dictionary.
 4. **Experiment 3: Coding Retrieval:** Writing a query function that calculates cosine similarities across the database, sorts the chunks, and returns the top 2 matching blocks.
 5. **Experiment 4: Prompt Context Synthesis:** Formatting the final prompt and sending it to Gemini. We observe the model generate a correct, sourced answer.
+
+---
+
+## 🕹️ Interactive CLI Execution
+
+To run the interactive RAG assistant CLI locally:
+```bash
+python 08_retrieval_augmented_generation/rag_assistant.py
+```
+This utility loads the employee handbook text file, builds a local semantic database using SentenceTransformers, and runs user queries through a retrieval-synthesis loop using Gemini.
 
 ---
 
