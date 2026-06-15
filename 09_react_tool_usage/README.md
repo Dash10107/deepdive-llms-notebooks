@@ -31,6 +31,13 @@ ReAct stands for **Reasoning** and **Acting**. It splits the LLM agent cycle int
 ### 2. JSON Tool Schemas
 To teach an LLM what tools exist, we supply a JSON definition. The model does not execute the tool; it reads the schemas, matches the user's intent, and outputs a structured text block (usually JSON) containing the function name and arguments to run.
 
+#### 🔒 Agent Security Sandbox Boundaries
+Giving models the ability to execute actions introduces significant security risks. If an agent executes raw strings directly on a host operating system, prompt injection attacks can hijack instructions to delete local directory nodes, execute malicious binaries, or leak environment variables.
+Production-grade agents must adhere to these sandboxing rules:
+1. **Namespace Isolation:** Never expose direct Python execution hooks (like unrestricted `eval()` or `exec()`) to the model's text outputs. If evaluating expressions, explicitly strip out double underscores (`__builtins__`) and restrict access to approved math or file APIs.
+2. **Strict Schema Constraints:** Force output parsing using rigid JSON schemas or parser wrappers that validate inputs *before* they are sent to the local code runner.
+3. **Execution Containerization:** Run the execution orchestrator inside an ephemeral, network-isolated container sandbox (e.g. Docker, gVisor, or firewalled microVMs) to ensure that even compromised agent states cannot escape to the host hardware.
+
 ---
 
 ## 🗺️ ReAct Agent Decision Loop
@@ -79,6 +86,16 @@ In [`reAct_&_Tools_Usage_in_LLMs.ipynb`](./reAct_%26_Tools_Usage_in_LLMs.ipynb),
 2. **Experiment 1: Naive Math Failure:** Prompting the model to solve complex arithmetic (e.g., multiplying `1543289` by `28432`). We observe the model guessing the incorrect value.
 3. **Experiment 2: Coding Tool Schema:** Defining a Python function `calculator` and its corresponding string parser. We write a prompt template containing rules on how to output tool calls.
 4. **Experiment 3: Building the Agent Loop:** Coding the execution harness. We write a loop that sends the prompt to the model, parses the response for commands, executes the calculator, appends the results, and loops until the model outputs a final answer.
+
+---
+
+## 🕹️ Interactive CLI Execution
+
+To run the ReAct Agent execution loop directly from your terminal:
+```bash
+python 09_react_tool_usage/react_math_agent.py
+```
+This utility launches a step-by-step agent loop (Thought $\to$ Action $\to$ Observation) that solves math logic puzzles. You will watch the model call a local calculator tool and digest results recursively until it states a final answer.
 
 ---
 
