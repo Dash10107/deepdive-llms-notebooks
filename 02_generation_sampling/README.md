@@ -31,6 +31,31 @@ $$P(t_i) = \frac{e^{z_i / T}}{\sum_j e^{z_j / T}}$$
 - **When $T \to 0$:** The gap between the highest logit and other logits approaches infinity. The most likely token gets a probability of $100\%$, making the model completely deterministic (always outputs the exact same text).
 - **When $T > 1.0$ (e.g. $T = 1.5$):** Logits are divided by a larger number, flattening the differences. The top choice's probability drops, and lower-ranked tokens become viable options, leading to highly creative outputs.
 
+#### 🧮 Logit Scaling Mathematical Example
+Let's trace how temperature changes the probability distribution for three next-token candidates: `"apple"` (logit $z_1 = 4.0$), `"banana"` (logit $z_2 = 2.0$), and `"carrot"` (logit $z_3 = 1.0$).
+
+1. **Scenario A: Standard Temperature ($T = 1.0$)**
+   - scaled logits = $[4.0 / 1.0, 2.0 / 1.0, 1.0 / 1.0] = [4.0, 2.0, 1.0]$
+   - Calculate exponentials: $e^{4.0} \approx 54.60$, $e^{2.0} \approx 7.39$, $e^{1.0} \approx 2.72$. (Sum = $64.71$)
+   - **Probabilities:**
+     - $P(\text{"apple"}) = 54.60 / 64.71 \approx \mathbf{84.4\%}$
+     - $P(\text{"banana"}) = 7.39 / 64.71 \approx \mathbf{11.4\%}$
+     - $P(\text{"carrot"}) = 2.72 / 64.71 \approx \mathbf{4.2\%}$
+
+2. **Scenario B: High Temperature ($T = 2.0$)**
+   - scaled logits = $[4.0 / 2.0, 2.0 / 2.0, 1.0 / 2.0] = [2.0, 1.0, 0.5]$
+   - Calculate exponentials: $e^{2.0} \approx 7.39$, $e^{1.0} \approx 2.72$, $e^{0.5} \approx 1.65$. (Sum = $11.76$)
+   - **Probabilities:**
+     - $P(\text{"apple"}) = 7.39 / 11.76 \approx \mathbf{62.8\%}$
+     - $P(\text{"banana"}) = 2.72 / 11.76 \approx \mathbf{23.1\%}$
+     - $P(\text{"carrot"}) = 1.65 / 11.76 \approx \mathbf{14.1\%}$
+   *Insight:* The probability curve flattened. The top candidate dropped by $21.6\%$, whereas the options `"banana"` and `"carrot"` gained substantial likelihood.
+
+3. **Scenario C: Low Temperature ($T = 0.1$)**
+   - scaled logits = $[4.0 / 0.1, 2.0 / 0.1, 1.0 / 0.1] = [40.0, 20.0, 10.0]$
+   - Calculate exponentials: $e^{40.0} \approx 2.35 \times 10^{17}$, $e^{20.0} \approx 4.85 \times 10^{8}$, $e^{10.0} \approx 2.20 \times 10^{4}$.
+   *Insight:* The exponential for logit 40 completely dominates the sum. The probability of choosing `"apple"` is mathematically $99.99999...\%$, making choice generation deterministic.
+
 ### 3. Top-K and Top-P (Nucleus Sampling)
 To prevent the model from choosing completely nonsensical tokens at high temperatures, we apply filters:
 - **Top-K:** The model filters out all tokens except the top $K$ most likely candidates.
@@ -86,6 +111,16 @@ In [`Generation_&_Sampling_Behaviour.ipynb`](./Generation_%26_Sampling_Behaviour
 3. **Experiment 2: High-Temperature Creativity:** Running the prompt at `temperature=1.5`. You will observe how the model changes its narrative path and vocabulary selection.
 4. **Experiment 3: Log Probabilities Inspection:** Capturing the logits from the API to display the top 5 next-token options for a sentence, letting you see the model's internal decision matrix.
 5. **Experiment 4: Input vs. Output Tokens:** Measuring how token sizes grow over a conversation, noting the pricing difference between input tokens (cheaper) and output tokens (more expensive).
+
+---
+
+## 🕹️ Interactive CLI Execution
+
+To run the interactive sampling explorer and experiment with parameter settings directly:
+```bash
+python 02_generation_sampling/sampling_explorer.py
+```
+This utility prompts you for a creative prompt, lets you adjust temperature and Top-P values, and prints out the generated text alongside detailed explanations of the active parameters.
 
 ---
 
