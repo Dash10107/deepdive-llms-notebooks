@@ -24,6 +24,15 @@ LLMs use a feed-forward architecture. The computational work spent generating a 
 ### 2. Self-Consistency
 Self-consistency takes advantage of the fact that a complex problem often has multiple reasoning paths that lead to the same correct answer. By setting a high temperature (e.g., `0.7`), we sample multiple paths from the model. Correct paths are likely to converge on the same final answer, while incorrect paths will diverge into random wrong answers.
 
+#### ⚖️ Self-Consistency Voting: Mathematical Formulation
+Self-consistency samples multiple distinct reasoning paths from a model to find the most stable answer.
+Let $Q$ be the input query, and $A = \{a_1, a_2, ..., a_m\}$ be the set of possible final answers. We draw $N$ independent reasoning paths $R_1, R_2, ..., R_N$ from the model using a sampling temperature $T > 0$.
+Each reasoning path $R_i$ leads to a candidate answer $A_i$. The self-consistency decision rule selects the final answer by taking a majority vote:
+
+$$A^* = \arg\max_{a} \sum_{i=1}^{N} \mathbb{I}(A_i = a)$$
+
+Where $\mathbb{I}$ is the indicator function (returns $1$ if $A_i = a$, else $0$). Random reasoning errors tend to diverge into unique incorrect answers, whereas logical paths converge. Voting aggregates this consensus mathematically.
+
 ### 3. Tree of Thoughts (ToT)
 For complex tasks (like writing a novel outline, solving Sudoku, or writing a compiler), linear reasoning is not enough. ToT frames reasoning as a search tree over text nodes (thoughts). A controller script queries the LLM to:
 1. **Generate candidate thoughts** for the next step.
@@ -39,12 +48,12 @@ This diagram shows how Tree of Thoughts backtracks compared to linear Chain of T
 ```mermaid
 graph TD
     %% CoT
-    subgraph Chain of Thought (Linear)
+    subgraph "Chain of Thought (Linear)"
         A[Input Query] --> B[Thought 1] --> C[Thought 2] --> D[Final Answer]
     end
 
     %% ToT
-    subgraph Tree of Thoughts (Search)
+    subgraph "Tree of Thoughts (Search)"
         E[Input Query] --> F[Generate Step 1 Candidates]
         F --> G[Thought 1.1]
         F --> H[Thought 1.2]
@@ -55,7 +64,7 @@ graph TD
         I --> K[Generate Step 2 Candidates]
         K --> L[Thought 2.1]
         
-        J -->|Discard & Backtrack| F
+        J -->|Discard and Backtrack| F
     end
 
     %% Styling
@@ -74,6 +83,16 @@ In [`Reasoning_Techniques_In_LLMs.ipynb`](./Reasoning_Techniques_In_LLMs.ipynb),
 2. **Experiment 1: Zero-Shot Chain of Thought:** We feed math word puzzles (e.g. *"A box contains 5 red balls, 3 green balls..."*) to baseline prompting vs. CoT prompting. We compare output steps and correctness.
 3. **Experiment 2: Self-Consistency Runner:** Writing a Python wrapper that submits the same logic puzzle 5 times in parallel at $T=0.7$, parses the outputs, and runs a majority vote algorithm.
 4. **Experiment 3: Tree of Thoughts Simulation:** Setting up a simple evaluator loop where the model proposes 3 possible mathematical next-steps, evaluates them, discards the incorrect ones, and proceeds only along the successful branch.
+
+---
+
+## 🕹️ Interactive CLI Execution
+
+To run the logical puzzle reasoning solver directly from your terminal:
+```bash
+python 04_reasoning_techniques/reasoning_solver.py
+```
+This script prompts you for a logical puzzle or mathematical word problem, runs standard direct prompting vs Chain of Thought, and displays the differences in logic generation step-by-step.
 
 ---
 
