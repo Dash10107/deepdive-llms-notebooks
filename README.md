@@ -36,7 +36,7 @@ The curriculum is structured into three progressive tracks to guide your learnin
 ```mermaid
 flowchart TD
     %% Define Nodes
-    subgraph Track 1: Foundational Mechanics
+    subgraph "Track 1: Foundational Mechanics"
         L1["🔤 Lesson 1: Tokenization<br/>(BPE & Vocabulary Spaces)"]
         L2["📊 Lesson 2: Generation & Sampling<br/>(Temperature & Softmax)"]
         L3["💬 Lesson 3: Prompting Patterns<br/>(Few-Shot Conditioning)"]
@@ -44,13 +44,13 @@ flowchart TD
         L5["🌀 Lesson 5: Hallucinations<br/>(Self-Verification Loops)"]
     end
 
-    subgraph Track 2: Memory & Search Space
+    subgraph "Track 2: Memory & Search Space"
         L6["🧠 Lesson 6: Memory Systems<br/>(Sliding Buffers & Compression)"]
         L7["🔗 Lesson 7: Embeddings<br/>(High-Dimensional Space)"]
         L8["🔍 Lesson 8: RAG Systems<br/>(Chunking & Prompt Stuffing)"]
     end
 
-    subgraph Track 3: Production Agents & Evaluation
+    subgraph "Track 3: Production Agents & Evaluation"
         L9["⚡ Lesson 9: ReAct Agent Loop<br/>(Tool Schemas & Iteration)"]
         L10["📏 Lesson 10: Evaluation<br/>(BLEU, ROUGE, & Judges)"]
     end
@@ -58,7 +58,8 @@ flowchart TD
     %% Define Flows
     L1 --> L2 --> L3 --> L4 --> L5
     L5 --> L6
-    L6 & L7 --> L8
+    L6 --> L8
+    L7 --> L8
     L8 --> L9 --> L10
 
     %% Styling

@@ -10,23 +10,23 @@ Once you are ready to take your LLM engineering skills to the next level, here i
 
 ```mermaid
 graph TD
-    A[Core Course Completed] --> B[Track 1: Fine-Tuning & Alignment]
-    A --> C[Track 2: Local Deployment & Serving]
-    A --> D[Track 3: Production RAG & Agents]
+    A["Core Course Completed"] --> B["Track 1: Fine-Tuning & Alignment"]
+    A --> C["Track 2: Local Deployment & Serving"]
+    A --> D["Track 3: Production RAG & Agents"]
 
-    subgraph Track 1
-        B --> B1[Parameter-Efficient Fine-Tuning: PEFT / LoRA]
-        B1 --> B2[Preference Alignment: DPO / RLHF]
+    subgraph "Track 1"
+        B --> B1["Parameter-Efficient Fine-Tuning: PEFT / LoRA"]
+        B1 --> B2["Preference Alignment: DPO / RLHF"]
     end
 
-    subgraph Track 2
-        C --> C1[Model Compression: GGUF / AWQ / GPTQ]
-        C1 --> C2[High-Throughput Engines: vLLM / Ollama]
+    subgraph "Track 2"
+        C --> C1["Model Compression: GGUF / AWQ / GPTQ"]
+        C1 --> C2["High-Throughput Engines: vLLM / Ollama"]
     end
 
-    subgraph Track 3
-        D --> D1[Advanced RAG: Rerankers & GraphRAG]
-        D1 --> D2[Stateful Multi-Agent Frameworks: LangGraph]
+    subgraph "Track 3"
+        D --> D1["Advanced RAG: Rerankers & GraphRAG"]
+        D1 --> D2["Stateful Multi-Agent Frameworks: LangGraph"]
     end
 
     style A fill:#1e3d2f,stroke:#2a9d8f,stroke-width:2px,color:#fff
