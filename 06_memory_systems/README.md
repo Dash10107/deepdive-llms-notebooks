@@ -27,6 +27,42 @@ Because context windows have a token limit (e.g. 32k or 1M tokens), and APIs cha
 - **Conversation Summary:** Prompt the LLM to summarize history periodically, replacing old messages with a single summary block.
 - **Vector Search (Semantic Memory):** Embed past conversation history, store it, and query it using vector similarity to retrieve only contextually matching history.
 
+#### 📋 Memory State Architecture: Buffer vs. Compression
+Here is how the compiled system prompt context is structured under different strategies:
+
+**Strategy A: Sliding Window Buffer (Keeps last $N$ turns)**
+```text
++-----------------------------------------------------------+
+| System Instructions: "You are a friendly assistant..."    |
++-----------------------------------------------------------+
+| [Turn t-3] User: "My dog's name is Rex."                   |
+|            Model: "That's a nice name! What breed is he?" |
++-----------------------------------------------------------+
+| [Turn t-2] User: "He's a Golden Retriever."               |
+|            Model: "Golden Retrievers are so loyal."       |
++-----------------------------------------------------------+
+| [Turn t-1] User: "I'm planning a hiking trip for him."    |
+|            Model: "Fun! Make sure to bring extra water."  |
++-----------------------------------------------------------+
+| [Current]  User: "What was my dog's name again?"          |
++-----------------------------------------------------------+
+```
+*Footprint:* Low latency, preserves verbatim phrasing, but token usage grows linearly. Facts beyond the window are permanently forgotten.
+
+**Strategy B: Summary-Compressed Memory**
+```text
++-----------------------------------------------------------+
+| System Instructions: "You are a friendly assistant..."    |
++-----------------------------------------------------------+
+| Background Context Summary:                               |
+| "The user's dog is named Rex (a Golden Retriever). The    |
+|  user is currently planning a hiking trip for their dog." |
++-----------------------------------------------------------+
+| [Current]  User: "What was my dog's name again?"          |
++-----------------------------------------------------------+
+```
+*Footprint:* Highly token-efficient. Retains core timeline facts indefinitely, but introduces summarization latency and filters out minor details.
+
 ---
 
 ## 🗺️ Memory Processing Pipeline
@@ -72,6 +108,16 @@ In [`Memory_Systems.ipynb`](./Memory_Systems.ipynb), we build and evaluate three
 2. **Experiment 1: Chat Buffer Simulation:** Writing a simple loop in Python that builds a chat payload. We observe how prompt token counts grow linearly with every turn.
 3. **Experiment 2: Memory Summary Compression:** Implementing a threshold trigger. When the message log crosses 1,500 tokens, we prompt Gemini to generate a structural summary of the conversation history, purge the details, and prepended the summary.
 4. **Experiment 3: Building a Python Vector Memory Database:** Writing a custom class in Python that embeds every message, calculates Cosine Similarity, retrieves the top 2 most relevant past turns, and merges them into the system prompt context.
+
+---
+
+## 🕹️ Interactive CLI Execution
+
+To run the interactive memory chatbot agent CLI:
+```bash
+python 06_memory_systems/chat_memory_agent.py
+```
+This script runs a chat terminal session where you can converse with the model. It prints out visual logs indicating when the active log exceeds threshold limits and triggers dynamic context summarization to prune token limits.
 
 ---
 
