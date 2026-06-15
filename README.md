@@ -21,6 +21,35 @@ We implement LLM components, conversational memory summarization, semantic searc
 
 ---
 
+## 🚀 Course Highlights
+
+| 🐍 Zero-Handwaving Code | 🗺️ Interactive Pipelines |
+| :--- | :--- |
+| Implement memory summarization, agent loops, RAG context search, and BLEU scoring in raw Python using standard SDKs, avoiding complex wrappers. | Study detailed, quoted Mermaid flowcharts mapping token paths, sampling parameters, ReAct cycles, and reasoning tree lookups. |
+
+| 🕹️ Terminal-Ready CLIs | 🧮 Theoretical Foundation |
+| :--- | :--- |
+| Run topic-specific command-line utilities (like token calculators and RAG assistants) locally, bypassing notebook overheads. | Connect code structures directly to core equations (including Softmax logit scaling, Cosine Similarity vectors, and BLEU brevity penalties). |
+
+---
+
+## 🧮 The Code-to-Math Bridge
+
+We bridge the gap between academic theory and software engineering. For instance, in **Lesson 2 (Sampling)**, we map the logit-scaling formula directly to simple NumPy calculations:
+
+#### The Mathematical Formula:
+$$P(t_i) = \frac{e^{z_i / T}}{\sum_j e^{z_j / T}}$$
+
+#### The Pure Python Implementation:
+```python
+# Apply Temperature scaling (T) to logits, then convert via Softmax
+scaled_logits = logits / temperature
+exponentials = np.exp(scaled_logits)
+probabilities = exponentials / np.sum(exponentials)
+```
+
+---
+
 ## 📚 Study & Reference Resources
 To support your learning, we have created several centralized reference guides:
 - 📖 **[Centralized Global Glossary](./GLOSSARY.md)**: A reference dictionary of 30+ core LLM terms (logits, BPE, semantic space, Cosine Similarity, etc.) cross-referenced to their respective modules.
@@ -95,6 +124,25 @@ Each directory contains a detailed markdown **Theory & Architecture Guide** (exp
 ---
 
 ## 🛠️ Quick-Start Onboarding
+
+To find the ideal studying setup, follow this decision tree pathway:
+
+```mermaid
+graph TD
+    Start["Start: Choose Study Environment"] --> Choice1{"Do you want to run code in the cloud?"}
+    Choice1 -->|Yes| Choice2{"Do you want a full IDE workspace?"}
+    Choice2 -->|Yes| Codespaces["Option B: GitHub Codespaces (One-Click IDE)"]
+    Choice2 -->|No| Colab["Option A: Google Colab (Zero-Config Notebook)"]
+    
+    Choice1 -->|No| Local["Option C: Local Virtual Environment (Full GPU Run)"]
+    
+    style Start fill:#112233,stroke:#00b4d8,stroke-width:2px,color:#fff
+    style Codespaces fill:#1e3d2f,stroke:#2a9d8f,stroke-width:2px,color:#fff
+    style Colab fill:#1b1a17,stroke:#f0a500,stroke-width:2px,color:#fff
+    style Local fill:#4a1c1c,stroke:#e63946,stroke-width:2px,color:#fff
+```
+
+---
 
 ### Option A: Google Colab (Zero-Configuration Cloud Run)
 1. Click the **Launch Notebook** button in the curriculum table for any lesson.
