@@ -1,5 +1,9 @@
 # 🔤 Lesson 1: Tokenization in LLMs
 
+<p align="center"><img src="../assets/track1_foundations.png" alt="Track 1: Foundational Mechanics" width="100%" /></p>
+
+<p align="center"><b>Jump to:</b> <a href="#-the-analogy-morse-code">Analogy</a> | <a href="#-deep-dive-theory">Theory</a> | <a href="#-pipeline-architecture">Architecture</a> | <a href="#-step-by-step-notebook-walkthrough">Walkthrough</a> | <a href="#-interactive-cli-execution">CLI Run</a> | <a href="#-gotchas--developer-tips">Tips</a> | <a href="#-jargon-buster">Jargon Buster</a> | <a href="#-hands-on-challenges">Challenges</a></p>
+
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dash10107/deepdive-llms-notebooks/blob/main/01_tokenization/Tokenization_In_LLMs.ipynb)
 
 Before an LLM can parse syntax, understand semantics, or generate responses, it must convert raw text into a format it can process mathematically. That raw text is broken down into **Tokens**. In this lesson, we explore how tokenizers divide text, why emojis and languages behave differently under token limits, and how this directly impacts your API billing.
@@ -27,6 +31,9 @@ Modern LLMs use **Subword Tokenization** (such as Byte Pair Encoding). This brea
 BPE works by checking all characters in a corpus, counting adjacent pairs, and iteratively merging the most frequent pairs into a new token.
 For example, if `"e"` and `"r"` are frequently adjacent, they merge into `"er"`. If `"e"` and `"r"` are merged, the tokenizer's vocabulary increases by one. BPE vocabularies typically range from 32,000 to 256,000 tokens.
 
+<details>
+<summary>📝 Click to view step-by-step BPE Merge Trace example...</summary>
+
 #### 📝 Concrete BPE Merge Trace Example
 Let's trace how BPE builds subwords from a tiny corpus of three words: `hug` (frequency: 10), `pug` (frequency: 5), and `pun` (frequency: 12).
 1. **Initialize Vocabulary:** The initial character vocabulary is `h, u, g, p, n` plus a special end-of-word marker `</w>`.
@@ -51,6 +58,7 @@ Let's trace how BPE builds subwords from a tiny corpus of three words: `hug` (fr
    The most frequent pair is `pu, n`. We merge them into a new token `pun`.
    *New Vocabulary:* `h, u, g, p, n, pu, pun, </w>`.
 This greedy grouping of letters continues until the model reaches its target vocabulary capacity.
+</details>
 
 ---
 
@@ -100,11 +108,15 @@ In [`Tokenization_In_LLMs.ipynb`](./Tokenization_In_LLMs.ipynb), we walk through
 
 ## 🕹️ Interactive CLI Execution
 
+<details>
+<summary>💻 Click to view interactive CLI run output example...</summary>
+
 To explore token calculation and character/token ratio stats directly in your terminal, run:
 ```bash
 python 01_tokenization/token_calculator.py
 ```
 This script runs a continuous input loop that uses the Gemini API to break down input text dynamically, showing the character compression and detailing tips on byte boundaries for emojis or whitespaces.
+</details>
 
 ---
 

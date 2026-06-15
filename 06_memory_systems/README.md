@@ -1,5 +1,9 @@
 # 🧠 Lesson 6: Memory Systems
 
+<p align="center"><img src="../assets/track2_memory.png" alt="Track 2: Memory & Search Space" width="100%" /></p>
+
+<p align="center"><b>Jump to:</b> <a href="#-the-analogy-the-meeting-folder">Analogy</a> | <a href="#-deep-dive-theory">Theory</a> | <a href="#-memory-processing-pipeline">Pipeline</a> | <a href="#-step-by-step-notebook-walkthrough">Walkthrough</a> | <a href="#-interactive-cli-execution">CLI Run</a> | <a href="#-gotchas--developer-tips">Tips</a> | <a href="#-jargon-buster">Jargon Buster</a> | <a href="#-hands-on-challenges">Challenges</a></p>
+
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dash10107/deepdive-llms-notebooks/blob/main/06_memory_systems/Memory_Systems.ipynb)
 
 LLMs are fundamentally **stateless**. They do not remember your name, your past queries, or what they generated five seconds ago. To build conversational chat interfaces (like ChatGPT), developers must build external memory architectures. In this lesson, we demystify how chatbot "memory" works and build a custom memory pipeline from scratch in Python.
@@ -26,6 +30,9 @@ Because context windows have a token limit (e.g. 32k or 1M tokens), and APIs cha
 - **Sliding Window:** Keep only the last $N$ messages, discarding the rest.
 - **Conversation Summary:** Prompt the LLM to summarize history periodically, replacing old messages with a single summary block.
 - **Vector Search (Semantic Memory):** Embed past conversation history, store it, and query it using vector similarity to retrieve only contextually matching history.
+
+<details>
+<summary>📋 Click to view memory state architecture details...</summary>
 
 #### 📋 Memory State Architecture: Buffer vs. Compression
 Here is how the compiled system prompt context is structured under different strategies:
@@ -62,6 +69,7 @@ Here is how the compiled system prompt context is structured under different str
 +-----------------------------------------------------------+
 ```
 *Footprint:* Highly token-efficient. Retains core timeline facts indefinitely, but introduces summarization latency and filters out minor details.
+</details>
 
 ---
 
@@ -113,11 +121,15 @@ In [`Memory_Systems.ipynb`](./Memory_Systems.ipynb), we build and evaluate three
 
 ## 🕹️ Interactive CLI Execution
 
+<details>
+<summary>💻 Click to view interactive CLI run output example...</summary>
+
 To run the interactive memory chatbot agent CLI:
 ```bash
 python 06_memory_systems/chat_memory_agent.py
 ```
 This script runs a chat terminal session where you can converse with the model. It prints out visual logs indicating when the active log exceeds threshold limits and triggers dynamic context summarization to prune token limits.
+</details>
 
 ---
 

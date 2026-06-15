@@ -1,5 +1,9 @@
 # 📊 Lesson 2: Generation & Sampling Behavior
 
+<p align="center"><img src="../assets/track1_foundations.png" alt="Track 1: Foundational Mechanics" width="100%" /></p>
+
+<p align="center"><b>Jump to:</b> <a href="#-the-analogy-choosing-paint-colors">Analogy</a> | <a href="#-deep-dive-theory">Theory</a> | <a href="#-pipeline-architecture">Architecture</a> | <a href="#-step-by-step-notebook-walkthrough">Walkthrough</a> | <a href="#-interactive-cli-execution">CLI Run</a> | <a href="#-gotchas--developer-tips">Tips</a> | <a href="#-jargon-buster">Jargon Buster</a> | <a href="#-hands-on-challenges">Challenges</a></p>
+
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dash10107/deepdive-llms-notebooks/blob/main/02_generation_sampling/Generation_&_Sampling_Behaviour.ipynb)
 
 LLMs do not lookup answers in a database; they predict the next word, one token at a time. The choices they make are governed by a probability distribution over their entire vocabulary. In this lesson, we dive into the parameters that shape this distribution—specifically **Temperature**, **Top-K**, and **Top-P**—and how they control creativity, coherence, and predictability.
@@ -31,6 +35,9 @@ $$P(t_i) = \frac{e^{z_i / T}}{\sum_j e^{z_j / T}}$$
 - **When $T \to 0$:** The gap between the highest logit and other logits approaches infinity. The most likely token gets a probability of $100\%$, making the model completely deterministic (always outputs the exact same text).
 - **When $T > 1.0$ (e.g. $T = 1.5$):** Logits are divided by a larger number, flattening the differences. The top choice's probability drops, and lower-ranked tokens become viable options, leading to highly creative outputs.
 
+<details>
+<summary>🧮 Click to view logit scaling math example...</summary>
+
 #### 🧮 Logit Scaling Mathematical Example
 Let's trace how temperature changes the probability distribution for three next-token candidates: `"apple"` (logit $z_1 = 4.0$), `"banana"` (logit $z_2 = 2.0$), and `"carrot"` (logit $z_3 = 1.0$).
 
@@ -55,6 +62,7 @@ Let's trace how temperature changes the probability distribution for three next-
    - scaled logits = $[4.0 / 0.1, 2.0 / 0.1, 1.0 / 0.1] = [40.0, 20.0, 10.0]$
    - Calculate exponentials: $e^{40.0} \approx 2.35 \times 10^{17}$, $e^{20.0} \approx 4.85 \times 10^{8}$, $e^{10.0} \approx 2.20 \times 10^{4}$.
    *Insight:* The exponential for logit 40 completely dominates the sum. The probability of choosing `"apple"` is mathematically $99.99999...\%$, making choice generation deterministic.
+</details>
 
 ### 3. Top-K and Top-P (Nucleus Sampling)
 To prevent the model from choosing completely nonsensical tokens at high temperatures, we apply filters:
@@ -78,7 +86,7 @@ graph TD
     Softmax["Softmax Layer: Convert to Percentages"]
     Sampler["Select Token from Distribution"]
     Append["Append Selected Token to Prompt"]
-    EOS{"Is Token <EOS>?"}
+    EOS{"Is Token [EOS]?"}
     Output["Output Text"]
 
     %% Flow
@@ -116,11 +124,15 @@ In [`Generation_&_Sampling_Behaviour.ipynb`](./Generation_%26_Sampling_Behaviour
 
 ## 🕹️ Interactive CLI Execution
 
+<details>
+<summary>💻 Click to view interactive CLI run output example...</summary>
+
 To run the interactive sampling explorer and experiment with parameter settings directly:
 ```bash
 python 02_generation_sampling/sampling_explorer.py
 ```
 This utility prompts you for a creative prompt, lets you adjust temperature and Top-P values, and prints out the generated text alongside detailed explanations of the active parameters.
+</details>
 
 ---
 

@@ -1,5 +1,9 @@
 # 🔗 Lesson 7: Embeddings & Semantic Space
 
+<p align="center"><img src="../assets/track2_memory.png" alt="Track 2: Memory & Search Space" width="100%" /></p>
+
+<p align="center"><b>Jump to:</b> <a href="#-the-analogy-the-city-climate-map">Analogy</a> | <a href="#-deep-dive-theory">Theory</a> | <a href="#-semantic-space-proximity">Semantic Space</a> | <a href="#-step-by-step-notebook-walkthrough">Walkthrough</a> | <a href="#-interactive-cli-execution">CLI Run</a> | <a href="#-gotchas--developer-tips">Tips</a> | <a href="#-jargon-buster">Jargon Buster</a> | <a href="#-hands-on-challenges">Challenges</a></p>
+
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dash10107/deepdive-llms-notebooks/blob/main/07_embeddings_semantic_space/Embeddings_And_Semantic_Space.ipynb)
 
 How does a computer understand that `"dog"` and `"puppy"` are closely related, while `"dog"` and `"automobile"` are completely different? It projects the meaning of words into a high-dimensional mathematical space using **Embeddings**. In this lesson, we explore semantic spaces, generate sentence embeddings, and implement cosine similarity from scratch.
@@ -31,6 +35,9 @@ $$\text{Cosine Similarity} = \cos(\theta) = \frac{\mathbf{A} \cdot \mathbf{B}}{\
 - **0.0:** The vectors are orthogonal (completely unrelated concepts).
 - **-1.0:** The vectors point in opposite directions.
 
+<details>
+<summary>🧮 Click to view cosine similarity step-by-step vector arithmetic...</summary>
+
 #### 🧮 Cosine Similarity Vector Arithmetic Example
 Let's calculate the Cosine Similarity between two small 3-dimensional vectors representing sentences:
 - Vector $\mathbf{A} = [0.8, 0.1, -0.3]$
@@ -52,6 +59,7 @@ Let's calculate the Cosine Similarity between two small 3-dimensional vectors re
    Divide the dot product by the product of the magnitudes:
    $$\text{Cosine Similarity} = \frac{\mathbf{A} \cdot \mathbf{B}}{\|\mathbf{A}\| \|\mathbf{B}\|} \approx \frac{0.34}{0.8602 \times 0.7483} \approx \frac{0.34}{0.6437} \approx \mathbf{0.5282}$$
    *Result:* A score of $0.5282$ indicates a moderate conceptual correlation in semantic space.
+</details>
 
 ---
 
@@ -100,11 +108,15 @@ In [`Embeddings_And_Semantic_Space.ipynb`](./Embeddings_And_Semantic_Space.ipynb
 
 ## 🕹️ Interactive CLI Execution
 
+<details>
+<summary>💻 Click to view interactive CLI run output example...</summary>
+
 To run the semantic similarity checker directly in your terminal:
 ```bash
 python 07_embeddings_semantic_space/similarity_checker.py
 ```
 This utility loads the local `all-MiniLM-L6-v2` model, prompts you for two sentences, and outputs their vector coordinates and similarity metrics.
+</details>
 
 ---
 

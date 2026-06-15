@@ -1,5 +1,9 @@
 # 📏 Lesson 10: Evaluation & Benchmarking
 
+<p align="center"><img src="../assets/track3_agents.png" alt="Track 3: Production Agents & Evaluation" width="100%" /></p>
+
+<p align="center"><b>Jump to:</b> <a href="#-the-analogy-grading-essays">Analogy</a> | <a href="#-deep-dive-theory">Theory</a> | <a href="#-benchmarking-pipeline">Pipeline</a> | <a href="#-step-by-step-notebook-walkthrough">Walkthrough</a> | <a href="#-interactive-cli-execution">CLI Run</a> | <a href="#-gotchas--developer-tips">Tips</a> | <a href="#-jargon-buster">Jargon Buster</a> | <a href="#-hands-on-challenges">Challenges</a></p>
+
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dash10107/deepdive-llms-notebooks/blob/main/10_evaluation_benchmarking/Evaluation_&_Benchmarking_for_LLMs.ipynb)
 
 Deploying LLMs in production requires quantitative verification. "Vibes" are not a metric; a prompt change that makes one query look better can break ten others. In this lesson, we study how to measure, benchmark, and compare LLM outputs using quantitative metrics: **BLEU**, **ROUGE**, and **LLM-as-a-Judge** frameworks.
@@ -27,6 +31,9 @@ Built for summarization. **ROUGE (Recall-Oriented Understudy for Gisting Evaluat
 - **ROUGE-1:** Measures overlap of single words (unigrams).
 - **ROUGE-2:** Measures overlap of double-word pairs (bigrams).
 - **ROUGE-L:** Measures the Longest Common Subsequence (LCS) to track word order structure.
+
+<details>
+<summary>🧮 Click to view manual BLEU-1 & ROUGE-1 computation walkthrough...</summary>
 
 #### 🧮 Manual BLEU-1 & ROUGE-1 Computation Walkthrough
 Let's trace how BLEU-1 (precision-oriented) and ROUGE-1 (recall-oriented) metrics are calculated for a simple example:
@@ -57,6 +64,7 @@ First, we list the unigram occurrences:
    - Unique matched unigrams = 4.
    - Unique unigrams in reference = 5.
    - **ROUGE-1 Recall** = $4 / 5 = \mathbf{0.8000}$
+</details>
 
 ### 3. LLM-as-a-Judge
 While BLEU and ROUGE are fast, they fail if a model uses a synonym (e.g. grading `"happy"` as 0% match to `"joyful"`). LLM-as-a-Judge utilizes a high-powered model (like Gemini 1.5 Pro) with a highly structured prompt to grade the candidate model's outputs on specific dimensions (like helpfulness, safety, or formatting alignment).
@@ -112,11 +120,15 @@ In [`Evaluation_&_Benchmarking_for_LLMs.ipynb`](./Evaluation_%26_Benchmarking_fo
 
 ## 🕹️ Interactive CLI Execution
 
+<details>
+<summary>💻 Click to view interactive CLI run output example...</summary>
+
 To run the quantitative evaluation scorecard CLI locally:
 ```bash
 python 10_evaluation_benchmarking/scorecard_evaluator.py
 ```
 This utility loads `eval_dataset.json`, calculates unigram BLEU-1 and ROUGE-1 scores for all cases, and displays the results in a structured terminal grid alongside a detailed educational breakdown of the metrics.
+</details>
 
 ---
 

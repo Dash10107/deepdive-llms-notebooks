@@ -1,5 +1,9 @@
 # 🔍 Lesson 8: Retrieval Augmented Generation (RAG)
 
+<p align="center"><img src="../assets/track2_memory.png" alt="Track 2: Memory & Search Space" width="100%" /></p>
+
+<p align="center"><b>Jump to:</b> <a href="#-the-analogy-open-book-vs-closed-book-exams">Analogy</a> | <a href="#-deep-dive-theory">Theory</a> | <a href="#-ingestion--querying-architecture">Architecture</a> | <a href="#-step-by-step-notebook-walkthrough">Walkthrough</a> | <a href="#-interactive-cli-execution">CLI Run</a> | <a href="#-gotchas--developer-tips">Tips</a> | <a href="#-jargon-buster">Jargon Buster</a> | <a href="#-hands-on-challenges">Challenges</a></p>
+
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dash10107/deepdive-llms-notebooks/blob/main/08_retrieval_augmented_generation/Retrieval_Augmented_Generation.ipynb)
 
 LLMs are frozen in time; their training data has a cutoff date, and they cannot access private, internal enterprise documents. **Retrieval Augmented Generation (RAG)** fixes this by retrieving relevant text passages from a database and inserting them directly into the prompt context before sending the request to the LLM. In this lesson, we build a complete RAG system from scratch in pure Python.
@@ -29,6 +33,9 @@ RAG splits processing into two distinct cycles:
 2. **Retrieval:** We run Cosine Similarity against our vector index to find the top $K$ closest text chunks.
 3. **Synthesis:** We bundle the retrieved text chunks (the "context") together with the user's original query into a template prompt and send it to the LLM. The LLM summarizes and explains the answer based *only* on the provided context.
 
+<details>
+<summary>⚖️ Click to view chunk size vs. search precision trade-offs...</summary>
+
 #### ⚖️ Chunk Size vs. Search Precision Trade-Offs
 Choosing the appropriate text chunk size ($C$) and chunk overlap ($O$) represents a major engineering choice:
 
@@ -41,6 +48,7 @@ Choosing the appropriate text chunk size ($C$) and chunk overlap ($O$) represent
 We model this mathematically using a **sliding window chunker**:
 $$C_{i} = \text{Text}[i \times (C - O) : i \times (C - O) + C]$$
 Where $C - O$ determines the step stride. A common industry starting baseline is a chunk size $C = 500$ characters with an overlap $O = 100$ characters to prevent splitting sentence boundaries.
+</details>
 
 ---
 
@@ -89,11 +97,15 @@ In [`Retrieval_Augmented_Generation.ipynb`](./Retrieval_Augmented_Generation.ipy
 
 ## 🕹️ Interactive CLI Execution
 
+<details>
+<summary>💻 Click to view interactive CLI run output example...</summary>
+
 To run the interactive RAG assistant CLI locally:
 ```bash
 python 08_retrieval_augmented_generation/rag_assistant.py
 ```
 This utility loads the employee handbook text file, builds a local semantic database using SentenceTransformers, and runs user queries through a retrieval-synthesis loop using Gemini.
+</details>
 
 ---
 

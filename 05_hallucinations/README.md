@@ -1,5 +1,9 @@
 # 🌀 Lesson 5: Hallucinations in LLMs
 
+<p align="center"><img src="../assets/track1_foundations.png" alt="Track 1: Foundational Mechanics" width="100%" /></p>
+
+<p align="center"><b>Jump to:</b> <a href="#-the-analogy-the-confident-storyteller">Analogy</a> | <a href="#-deep-dive-theory">Theory</a> | <a href="#-mitigation-architecture">Mitigation</a> | <a href="#-step-by-step-notebook-walkthrough">Walkthrough</a> | <a href="#-interactive-cli-execution">CLI Run</a> | <a href="#-gotchas--developer-tips">Tips</a> | <a href="#-jargon-buster">Jargon Buster</a> | <a href="#-hands-on-challenges">Challenges</a></p>
+
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dash10107/deepdive-llms-notebooks/blob/main/05_hallucinations/Hallucinations_in_LLMs.ipynb)
 
 LLMs generate text by predicting plausible sequences of words, not by querying a database of verified facts. Consequently, they can confidently generate false information—a phenomenon known as **Hallucination**. In this lesson, we study why hallucinations happen and implement programmatic mitigation patterns: **Self-Verification** and **Confidence Calibration**.
@@ -21,11 +25,15 @@ Imagine a grand grandfather sitting by the fireplace. He has read millions of bo
 - **Exposure Bias:** During training, models are fed ground-truth history. During inference, they generate text recursively (token-by-token). If the model generates a slightly incorrect token early on, it is forced to continue predicting based on its own error, leading to cascading fabrications.
 - **Attention Over-Association:** LLMs relate words by mathematical attention weights. If two words are strongly associated (e.g. `"Neil Armstrong"` and `"Mars"`), the model might merge them into a false fact (e.g., `"Neil Armstrong walked on Mars"`).
 
+<details>
+<summary>🧠 Click to view auto-regressive exposure bias theory...</summary>
+
 #### 🧠 Auto-Regressive Exposure Bias: The Root of Factual Drift
 During the training phase, language models use **Teacher Forcing**: when predicting the next token $x_t$, the model receives the true prefix sequence $x_1, x_2, ..., x_{t-1}$ from the training data.
 However, during inference, the model does not have access to ground-truth prefixes. Instead, it predicts tokens recursively based on its own *previously generated* tokens: $\hat{x}_1, \hat{x}_2, ..., \hat{x}_{t-1}$.
 This difference is known as **Exposure Bias**.
 If the model generates a slightly incorrect or hallucinated token at step $t$, it shifts the context vector into a region of the vocabulary vector space that it was never exposed to during training. The error cascades quickly: the model predicts subsequent tokens based on its own incorrect prefix, generating highly fluent but completely fabricated details.
+</details>
 
 ### 2. Self-Verification
 Self-verification is a prompting strategy that splits generation into discrete verification phases:
@@ -82,11 +90,15 @@ In [`Hallucinations_in_LLMs.ipynb`](./Hallucinations_in_LLMs.ipynb), we walk thr
 
 ## 🕹️ Interactive CLI Execution
 
+<details>
+<summary>💻 Click to view interactive CLI run output example...</summary>
+
 To run the interactive fact verifier CLI:
 ```bash
 python 05_hallucinations/fact_verifier.py
 ```
 This utility prompts you for a factual query, generates a raw baseline draft answer, and then executes a self-verification (CoVe) prompt sequence to detect and correct factual errors.
+</details>
 
 ---
 

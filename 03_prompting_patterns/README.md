@@ -1,5 +1,9 @@
 # 💬 Lesson 3: Prompting Patterns
 
+<p align="center"><img src="../assets/track1_foundations.png" alt="Track 1: Foundational Mechanics" width="100%" /></p>
+
+<p align="center"><b>Jump to:</b> <a href="#-the-analogy-acting-scripts">Analogy</a> | <a href="#-deep-dive-theory">Theory</a> | <a href="#-prompt-pipeline">Pipeline</a> | <a href="#-step-by-step-notebook-walkthrough">Walkthrough</a> | <a href="#-interactive-cli-execution">CLI Run</a> | <a href="#-gotchas--developer-tips">Tips</a> | <a href="#-jargon-buster">Jargon Buster</a> | <a href="#-hands-on-challenges">Challenges</a></p>
+
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dash10107/deepdive-llms-notebooks/blob/main/03_prompting_patterns/Prompting_Patterns.ipynb)
 
 Prompt engineering is not an art or "vibes"; it is the engineering practice of conditioning a model's output probability distribution. In this lesson, we study standard prompting patterns—including **Zero-Shot**, **Few-Shot**, **System Instructions**, and **Persona-based Prompting**—to learn how to structure inputs for maximum consistency.
@@ -22,6 +26,9 @@ LLMs have a static set of weights that are frozen after training. However, they 
 
 ### 2. Delimiter Formatting
 LLMs are highly sensitive to structure. When you mix instructions with input text, the model can suffer from **prompt injection** (where the input text tricks the model into ignoring instructions). Using explicit structural delimiters—such as XML tags (`<context>...</context>`), Markdown blockquotes (`>`), or triple backticks (`````) — prevents confusion by separating instructions from payload.
+
+<details>
+<summary>📋 Click to view visual prompt context buffer layout...</summary>
 
 #### 📋 Visual Prompt Context Buffer Layout
 Here is a visualization of how these prompting patterns assemble into a single, unified text buffer before being processed by the model:
@@ -52,6 +59,7 @@ Here is a visualization of how these prompting patterns assemble into a single, 
 | SQL:                                                         |
 +--------------------------------------------------------------+
 ```
+</details>
 
 ---
 
@@ -101,11 +109,15 @@ In [`Prompting_Patterns.ipynb`](./Prompting_Patterns.ipynb), we walk through the
 
 ## 🕹️ Interactive CLI Execution
 
+<details>
+<summary>💻 Click to view interactive CLI run output example...</summary>
+
 To run the interactive sentiment classifier and compare prompting formats side-by-side:
 ```bash
 python 03_prompting_patterns/sentiment_classifier.py
 ```
 This script prompts you for a review text and runs both a Zero-Shot prompt and a Few-Shot prompt through the Gemini model, outputting responses clearly in your terminal.
+</details>
 
 ---
 

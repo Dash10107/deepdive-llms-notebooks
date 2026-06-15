@@ -1,5 +1,9 @@
 # 🔗 Lesson 9: ReAct & Tool Usage
 
+<p align="center"><img src="../assets/track3_agents.png" alt="Track 3: Production Agents & Evaluation" width="100%" /></p>
+
+<p align="center"><b>Jump to:</b> <a href="#-the-analogy-the-office-manager">Analogy</a> | <a href="#-deep-dive-theory">Theory</a> | <a href="#-react-agent-decision-loop">Decision Loop</a> | <a href="#-step-by-step-notebook-walkthrough">Walkthrough</a> | <a href="#-interactive-cli-execution">CLI Run</a> | <a href="#-gotchas--developer-tips">Tips</a> | <a href="#-jargon-buster">Jargon Buster</a> | <a href="#-hands-on-challenges">Challenges</a></p>
+
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dash10107/deepdive-llms-notebooks/blob/main/09_react_tool_usage/reAct_&_Tools_Usage_in_LLMs.ipynb)
 
 An LLM confined to text generation is like a brilliant person locked in a silent room without internet. By introducing **Tool Use** and the **ReAct (Reasoning + Acting)** framework, we can build agents that execute code, call external APIs, query databases, and solve tasks iteratively. In this lesson, we build a ReAct agent from scratch in pure Python.
@@ -31,12 +35,16 @@ ReAct stands for **Reasoning** and **Acting**. It splits the LLM agent cycle int
 ### 2. JSON Tool Schemas
 To teach an LLM what tools exist, we supply a JSON definition. The model does not execute the tool; it reads the schemas, matches the user's intent, and outputs a structured text block (usually JSON) containing the function name and arguments to run.
 
+<details>
+<summary>🔒 Click to view agent security sandbox boundaries...</summary>
+
 #### 🔒 Agent Security Sandbox Boundaries
 Giving models the ability to execute actions introduces significant security risks. If an agent executes raw strings directly on a host operating system, prompt injection attacks can hijack instructions to delete local directory nodes, execute malicious binaries, or leak environment variables.
 Production-grade agents must adhere to these sandboxing rules:
 1. **Namespace Isolation:** Never expose direct Python execution hooks (like unrestricted `eval()` or `exec()`) to the model's text outputs. If evaluating expressions, explicitly strip out double underscores (`__builtins__`) and restrict access to approved math or file APIs.
 2. **Strict Schema Constraints:** Force output parsing using rigid JSON schemas or parser wrappers that validate inputs *before* they are sent to the local code runner.
 3. **Execution Containerization:** Run the execution orchestrator inside an ephemeral, network-isolated container sandbox (e.g. Docker, gVisor, or firewalled microVMs) to ensure that even compromised agent states cannot escape to the host hardware.
+</details>
 
 ---
 
@@ -91,11 +99,15 @@ In [`reAct_&_Tools_Usage_in_LLMs.ipynb`](./reAct_%26_Tools_Usage_in_LLMs.ipynb),
 
 ## 🕹️ Interactive CLI Execution
 
+<details>
+<summary>💻 Click to view interactive CLI run output example...</summary>
+
 To run the ReAct Agent execution loop directly from your terminal:
 ```bash
 python 09_react_tool_usage/react_math_agent.py
 ```
 This utility launches a step-by-step agent loop (Thought $\to$ Action $\to$ Observation) that solves math logic puzzles. You will watch the model call a local calculator tool and digest results recursively until it states a final answer.
+</details>
 
 ---
 

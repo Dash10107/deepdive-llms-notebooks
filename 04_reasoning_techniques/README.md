@@ -1,5 +1,9 @@
 # 🧩 Lesson 4: Reasoning Techniques in LLMs
 
+<p align="center"><img src="../assets/track1_foundations.png" alt="Track 1: Foundational Mechanics" width="100%" /></p>
+
+<p align="center"><b>Jump to:</b> <a href="#-the-analogy-solving-a-math-riddle">Analogy</a> | <a href="#-deep-dive-theory">Theory</a> | <a href="#-search-trees-in-action">Search Trees</a> | <a href="#-step-by-step-notebook-walkthrough">Walkthrough</a> | <a href="#-interactive-cli-execution">CLI Run</a> | <a href="#-gotchas--developer-tips">Tips</a> | <a href="#-jargon-buster">Jargon Buster</a> | <a href="#-hands-on-challenges">Challenges</a></p>
+
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dash10107/deepdive-llms-notebooks/blob/main/04_reasoning_techniques/Reasoning_Techniques_In_LLMs.ipynb)
 
 Standard prompting asks an LLM for an answer directly, forcing it to generate the final token before doing the computational work. Reasoning techniques modify this behavior, giving the model "thinking space" to compute intermediate steps. In this lesson, we study **Chain of Thought (CoT)**, **Self-Consistency**, and **Tree of Thoughts (ToT)**.
@@ -24,6 +28,9 @@ LLMs use a feed-forward architecture. The computational work spent generating a 
 ### 2. Self-Consistency
 Self-consistency takes advantage of the fact that a complex problem often has multiple reasoning paths that lead to the same correct answer. By setting a high temperature (e.g., `0.7`), we sample multiple paths from the model. Correct paths are likely to converge on the same final answer, while incorrect paths will diverge into random wrong answers.
 
+<details>
+<summary>⚖️ Click to view self-consistency voting mathematical formulation...</summary>
+
 #### ⚖️ Self-Consistency Voting: Mathematical Formulation
 Self-consistency samples multiple distinct reasoning paths from a model to find the most stable answer.
 Let $Q$ be the input query, and $A = \{a_1, a_2, ..., a_m\}$ be the set of possible final answers. We draw $N$ independent reasoning paths $R_1, R_2, ..., R_N$ from the model using a sampling temperature $T > 0$.
@@ -32,6 +39,7 @@ Each reasoning path $R_i$ leads to a candidate answer $A_i$. The self-consistenc
 $$A^* = \arg\max_{a} \sum_{i=1}^{N} \mathbb{I}(A_i = a)$$
 
 Where $\mathbb{I}$ is the indicator function (returns $1$ if $A_i = a$, else $0$). Random reasoning errors tend to diverge into unique incorrect answers, whereas logical paths converge. Voting aggregates this consensus mathematically.
+</details>
 
 ### 3. Tree of Thoughts (ToT)
 For complex tasks (like writing a novel outline, solving Sudoku, or writing a compiler), linear reasoning is not enough. ToT frames reasoning as a search tree over text nodes (thoughts). A controller script queries the LLM to:
@@ -88,11 +96,15 @@ In [`Reasoning_Techniques_In_LLMs.ipynb`](./Reasoning_Techniques_In_LLMs.ipynb),
 
 ## 🕹️ Interactive CLI Execution
 
+<details>
+<summary>💻 Click to view interactive CLI run output example...</summary>
+
 To run the logical puzzle reasoning solver directly from your terminal:
 ```bash
 python 04_reasoning_techniques/reasoning_solver.py
 ```
 This script prompts you for a logical puzzle or mathematical word problem, runs standard direct prompting vs Chain of Thought, and displays the differences in logic generation step-by-step.
+</details>
 
 ---
 
