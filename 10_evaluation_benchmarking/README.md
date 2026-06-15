@@ -28,6 +28,36 @@ Built for summarization. **ROUGE (Recall-Oriented Understudy for Gisting Evaluat
 - **ROUGE-2:** Measures overlap of double-word pairs (bigrams).
 - **ROUGE-L:** Measures the Longest Common Subsequence (LCS) to track word order structure.
 
+#### 🧮 Manual BLEU-1 & ROUGE-1 Computation Walkthrough
+Let's trace how BLEU-1 (precision-oriented) and ROUGE-1 (recall-oriented) metrics are calculated for a simple example:
+- **Reference (Ground Truth):** `"the cat sat on the mat"` (Length $r = 6$ words)
+- **Candidate (Model Output):** `"the cat sat sat on"` (Length $c = 5$ words)
+
+First, we list the unigram occurrences:
+- Reference unigrams: `the` (2), `cat` (1), `sat` (1), `on` (1), `mat` (1)
+- Candidate unigrams: `the` (1), `cat` (1), `sat` (2), `on` (1)
+
+1. **Calculate BLEU-1 (Unigram Precision with Clipping):**
+   We count the candidate tokens that appear in the reference, clipped by the maximum count of that token in the reference:
+   - `the`: count is 1, ref max is 2. Clipped count = $\min(1, 2) = 1$.
+   - `cat`: count is 1, ref max is 1. Clipped count = $\min(1, 1) = 1$.
+   - `sat`: count is 2, ref max is 1. Clipped count = $\min(2, 1) = 1$.
+   - `on`: count is 1, ref max is 1. Clipped count = $\min(1, 1) = 1$.
+   - Sum of clipped matches = $1 + 1 + 1 + 1 = 4$.
+   - Total unigrams in candidate = 5.
+   - Raw Precision = $4 / 5 = 0.8000$.
+   - **Brevity Penalty (BP):**
+     Since the candidate length $c = 5$ is shorter than reference length $r = 6$, we apply a penalty:
+     $$\text{BP} = e^{1 - r/c} = e^{1 - 6/5} = e^{-0.2} \approx 0.8187$$
+   - **Final BLEU-1** = $\text{Precision} \times \text{BP} = 0.8000 \times 0.8187 \approx \mathbf{0.6550}$
+
+2. **Calculate ROUGE-1 (Unigram Recall):**
+   ROUGE recall measures how many unique reference tokens appear in the candidate:
+   - Reference unigrams present in candidate: `the`, `cat`, `sat`, `on`. (Note: `mat` is missing).
+   - Unique matched unigrams = 4.
+   - Unique unigrams in reference = 5.
+   - **ROUGE-1 Recall** = $4 / 5 = \mathbf{0.8000}$
+
 ### 3. LLM-as-a-Judge
 While BLEU and ROUGE are fast, they fail if a model uses a synonym (e.g. grading `"happy"` as 0% match to `"joyful"`). LLM-as-a-Judge utilizes a high-powered model (like Gemini 1.5 Pro) with a highly structured prompt to grade the candidate model's outputs on specific dimensions (like helpfulness, safety, or formatting alignment).
 
@@ -71,12 +101,22 @@ graph TD
 
 ## 💻 Step-by-Step Notebook Walkthrough
 
-In [`Evaluation_&_Benchmarking_for_LLMs.ipynb`](./Evaluation_&_Benchmarking_for_LLMs.ipynb), we build a local benchmarking engine:
+In [`Evaluation_&_Benchmarking_for_LLMs.ipynb`](./Evaluation_%26_Benchmarking_for_LLMs.ipynb), we build a local benchmarking engine:
 
 1. **Setup:** Loading evaluation modules and HuggingFace models.
 2. **Experiment 1: Coding BLEU & ROUGE:** Writing functions to calculate unigram overlap, bigram overlap, and longest common subsequence. We observe how synonym substitutions penalize these score indices.
 3. **Experiment 2: Batch Evaluator Harness:** Coding an execution function that feeds a JSON dataset of inputs, logs execution latency, monitors input/output tokens, and records BLEU/ROUGE scores.
 4. **Experiment 3: Jupyter Interactive Scorecard Widget:** Creating an interactive UI using `ipywidgets`. You can select a test prompt, view the ground truth vs the generated text, run the evaluator, and plot latency vs accuracy charts.
+
+---
+
+## 🕹️ Interactive CLI Execution
+
+To run the quantitative evaluation scorecard CLI locally:
+```bash
+python 10_evaluation_benchmarking/scorecard_evaluator.py
+```
+This utility loads `eval_dataset.json`, calculates unigram BLEU-1 and ROUGE-1 scores for all cases, and displays the results in a structured terminal grid alongside a detailed educational breakdown of the metrics.
 
 ---
 
