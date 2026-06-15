@@ -6,7 +6,6 @@ embeds two user-defined sentences, and computes their Cosine Similarity score.
 """
 
 import sys
-from typing import Optional
 import numpy as np
 
 def cosine_similarity(v1: np.ndarray, v2: np.ndarray) -> float:

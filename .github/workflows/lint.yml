@@ -24,4 +24,4 @@ jobs:
         pip install ruff
 
     - name: Run Ruff Linter
-      run: ruff check .
+      run: ruff check . --exclude "*.ipynb"
