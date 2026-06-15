@@ -90,9 +90,9 @@ def run_chat_memory_agent() -> None:
             print("-" * 57)
             
             compression_prompt = (
-                f"Extract and summarize the core user preferences, facts, and timeline "
-                f"from the following transcript. Keep it to one short paragraph.\n\n"
-                f"Transcript:\n" + "\n".join(chat_history) + "\n\nSummary:"
+                "Extract and summarize the core user preferences, facts, and timeline "
+                "from the following transcript. Keep it to one short paragraph.\n\n"
+                "Transcript:\n" + "\n".join(chat_history) + "\n\nSummary:"
             )
             
             try:
