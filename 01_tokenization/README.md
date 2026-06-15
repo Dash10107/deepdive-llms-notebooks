@@ -27,6 +27,31 @@ Modern LLMs use **Subword Tokenization** (such as Byte Pair Encoding). This brea
 BPE works by checking all characters in a corpus, counting adjacent pairs, and iteratively merging the most frequent pairs into a new token.
 For example, if `"e"` and `"r"` are frequently adjacent, they merge into `"er"`. If `"e"` and `"r"` are merged, the tokenizer's vocabulary increases by one. BPE vocabularies typically range from 32,000 to 256,000 tokens.
 
+#### 📝 Concrete BPE Merge Trace Example
+Let's trace how BPE builds subwords from a tiny corpus of three words: `hug` (frequency: 10), `pug` (frequency: 5), and `pun` (frequency: 12).
+1. **Initialize Vocabulary:** The initial character vocabulary is `h, u, g, p, n` plus a special end-of-word marker `</w>`.
+2. **Represent Corpus as Characters:**
+   - `h  u  g  </w>` (10 occurrences)
+   - `p  u  g  </w>` (5 occurrences)
+   - `p  u  n  </w>` (12 occurrences)
+3. **First Iteration (Count adjacent pairs):**
+   - Pair `u, g` appears in `hug` and `pug` $\to (10 \times 1) + (5 \times 1) = 15$ times.
+   - Pair `u, n` appears in `pun` $\to (12 \times 1) = 12$ times.
+   - Pair `p, u` appears in `pug` and `pun` $\to (5 \times 1) + (12 \times 1) = 17$ times.
+   - Pair `h, u` appears in `hug` $\to (10 \times 1) = 10$ times.
+   The most frequent pair is `p, u` (17 times). We merge them into a single token `pu`.
+   *New Vocabulary:* `h, u, g, p, n, pu, </w>`.
+4. **Second Iteration (Recalculate counts):**
+   - `h  u  g  </w>` (10)
+   - `pu  g  </w>` (5)
+   - `pu  n  </w>` (12)
+   - Pair `pu, n` appears in `pun` $\to 12$ times.
+   - Pair `u, g` appears in `hug` $\to 10$ times.
+   - Pair `pu, g` appears in `pug` $\to 5$ times.
+   The most frequent pair is `pu, n`. We merge them into a new token `pun`.
+   *New Vocabulary:* `h, u, g, p, n, pu, pun, </w>`.
+This greedy grouping of letters continues until the model reaches its target vocabulary capacity.
+
 ---
 
 ## 🗺️ Pipeline Architecture
@@ -70,6 +95,16 @@ In [`Tokenization_In_LLMs.ipynb`](./Tokenization_In_LLMs.ipynb), we walk through
 3. **Experiment 2: Trailing Spaces & Whitespace Sensitivity:** Comparing token counts for `"dog"` vs `" dog"`. You will see how tokenizers treat spaces as prefix characters (e.g. `_dog` is a distinct token from `dog`).
 4. **Experiment 3: Language Inflation:** Testing identical sentences in English, Hindi, Spanish, Chinese, and Arabic. You will observe how languages with non-Latin scripts require up to **3× to 5× more tokens** for the same meaning, making them more expensive to run.
 5. **Experiment 4: Subword Compression:** Testing how repeating a text sequence affects total token count, verifying how subwords are compressed.
+
+---
+
+## 🕹️ Interactive CLI Execution
+
+To explore token calculation and character/token ratio stats directly in your terminal, run:
+```bash
+python 01_tokenization/token_calculator.py
+```
+This script runs a continuous input loop that uses the Gemini API to break down input text dynamically, showing the character compression and detailing tips on byte boundaries for emojis or whitespaces.
 
 ---
 
