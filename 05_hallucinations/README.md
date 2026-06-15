@@ -21,6 +21,12 @@ Imagine a grand grandfather sitting by the fireplace. He has read millions of bo
 - **Exposure Bias:** During training, models are fed ground-truth history. During inference, they generate text recursively (token-by-token). If the model generates a slightly incorrect token early on, it is forced to continue predicting based on its own error, leading to cascading fabrications.
 - **Attention Over-Association:** LLMs relate words by mathematical attention weights. If two words are strongly associated (e.g. `"Neil Armstrong"` and `"Mars"`), the model might merge them into a false fact (e.g., `"Neil Armstrong walked on Mars"`).
 
+#### 🧠 Auto-Regressive Exposure Bias: The Root of Factual Drift
+During the training phase, language models use **Teacher Forcing**: when predicting the next token $x_t$, the model receives the true prefix sequence $x_1, x_2, ..., x_{t-1}$ from the training data.
+However, during inference, the model does not have access to ground-truth prefixes. Instead, it predicts tokens recursively based on its own *previously generated* tokens: $\hat{x}_1, \hat{x}_2, ..., \hat{x}_{t-1}$.
+This difference is known as **Exposure Bias**.
+If the model generates a slightly incorrect or hallucinated token at step $t$, it shifts the context vector into a region of the vocabulary vector space that it was never exposed to during training. The error cascades quickly: the model predicts subsequent tokens based on its own incorrect prefix, generating highly fluent but completely fabricated details.
+
 ### 2. Self-Verification
 Self-verification is a prompting strategy that splits generation into discrete verification phases:
 1. **Draft Generation:** The model writes a baseline response.
@@ -71,6 +77,16 @@ In [`Hallucinations_in_LLMs.ipynb`](./Hallucinations_in_LLMs.ipynb), we walk thr
 2. **Experiment 1: Factuality Baseline:** Querying Gemini with 10 complex, obscure factual questions (e.g. historical dates, minor scientific discoveries) under standard prompting. We record the baseline hallucination rate.
 3. **Experiment 2: Implementing Self-Verification:** Writing a multi-stage prompt sequence in Python that takes the baseline draft, extracts assertions, generates verification queries, and runs a correction pass. We compare the accuracy gains side-by-side.
 4. **Experiment 3: Confidence Calibration Probe:** Testing if asking the model to rate its confidence on a scale of `1-10` is mathematically correlated with actual correctness. We discover that models are often over-confident in their own hallucinations, highlighting why self-assessment alone is insufficient.
+
+---
+
+## 🕹️ Interactive CLI Execution
+
+To run the interactive fact verifier CLI:
+```bash
+python 05_hallucinations/fact_verifier.py
+```
+This utility prompts you for a factual query, generates a raw baseline draft answer, and then executes a self-verification (CoVe) prompt sequence to detect and correct factual errors.
 
 ---
 
